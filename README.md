@@ -358,11 +358,8 @@ python -m unittest discover -s tests -v
 
 
 
-Open `Graph.pbix` using Power BI Desktop and configure the SQL Server connection to your local database.
-
-
-
-Refresh the data to display the latest analytical results.
+git clone https://github.com/Faouzi-kh/investment-risk-performance-analytics.git
+cd investment-risk-performance-analytics
 
 
 

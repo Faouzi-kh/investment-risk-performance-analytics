@@ -1,448 +1,274 @@
-﻿# Investment Risk & Performance Analytics Platform
-
-
+# Investment Risk & Performance Analytics Platform
 
 ## 1. Project Overview
 
-
-
 A multi-asset investment risk and performance analytics platform designed to assess portfolio performance, measure market risk and compare investment strategies against a global equity benchmark.
 
+The project combines Python-based financial calculations, SQL Server data storage and Power BI visualisation to demonstrate an end-to-end analytical workflow.
 
-
-The project combines Python-based financial calculations, SQL Server data storage and Power BI visualisation to deliver an end-to-end analytical workflow.
-
-
-
-Developed as a practical demonstration of investment risk management, portfolio analytics, financial data processing and business intelligence capabilities.
-
-
+It is a portfolio project developed for demonstration and learning purposes. It is not a production banking risk system.
 
 ## 2. Key Objectives
 
-
-
-\- Analyse the risk and performance of multi-asset investment portfolios.
-
-\- Calculate key portfolio risk indicators using Python.
-
-\- Compare portfolio performance against the MSCI World benchmark.
-
-\- Store and structure financial data and analytical outputs in SQL Server.
-
-\- Deliver interactive dashboards through Power BI.
-
-\- Demonstrate an integrated workflow from financial data processing to investment reporting.
-
-
+- Build and manage a financial dataset using SQL Server.
+- Generate and process multi-asset price and foreign exchange data.
+- Calculate portfolio returns and investment risk indicators using Python.
+- Compare portfolio performance against the MSCI World benchmark.
+- Store analytical results in a relational database.
+- Present results through an interactive Power BI dashboard.
+- Validate core financial calculations with automated unit tests.
 
 ## 3. Technology Stack
 
-
-
-\- \*\*Python:\*\* Financial calculations, portfolio analytics and data processing.
-
-\- \*\*SQL Server:\*\* Relational database and financial data storage.
-
-\- \*\*Power BI:\*\* Interactive dashboards and performance visualisation.
-
-\- \*\*Pandas / NumPy:\*\* Data manipulation and numerical calculations.
-
-\- \*\*SQLAlchemy / pyodbc:\*\* Python-to-SQL Server connectivity.
-
-
+| Technology | Purpose |
+|---|---|
+| Python | Financial calculations and data processing |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical calculations |
+| SciPy | Scientific computing |
+| SQL Server | Financial data storage |
+| SQLAlchemy | Database connectivity |
+| pyodbc | SQL Server connection |
+| Power BI | Interactive reporting and visualisation |
+| Git / GitHub | Version control and project sharing |
 
 ## 4. Risk & Performance Metrics
 
+The analytical engine calculates the following indicators:
 
+**Portfolio performance**
+- Annualised return
+- Daily returns
+- Cumulative performance
 
-| Category | Metrics |
+**Market risk**
+- Annualised volatility
+- Historical Value at Risk (VaR) at 95% and 99%
+- Expected Shortfall at 95%
+- Maximum Drawdown
 
-|---|---|
+**Risk-adjusted performance**
+- Sharpe Ratio
 
-| Returns | Annualised Return, Daily Returns, Cumulative Return |
-
-| Market Risk | Annualised Volatility, Historical VaR (95% and 99%), Expected Shortfall (95%) |
-
-| Downside Risk | Maximum Drawdown |
-
-| Risk-Adjusted Performance | Sharpe Ratio |
-
-| Benchmark Analysis | Tracking Error, Annualised Active Return, Information Ratio, Beta |
-
-
-
-All portfolio returns and risk calculations are expressed in EUR. Portfolio performance is compared against the MSCI World benchmark.
-
-
+**Benchmark analysis**
+- Tracking Error
+- Active Return
+- Information Ratio
+- Beta
 
 ## 5. Technical Architecture
 
+The project follows a three-layer architecture.
 
+### Data Layer
+SQL Server stores:
+- Asset classes and financial instruments
+- Portfolio definitions and holdings
+- Historical instrument prices
+- Foreign exchange rates
+- Portfolio daily returns
+- Benchmark returns
+- Portfolio risk and benchmark metrics
 
-The platform follows a three-layer architecture.
+### Processing Layer
+Python scripts handle:
+- Synthetic financial data generation
+- Foreign exchange conversion
+- Portfolio return calculations
+- Risk and performance measurements
+- SQL Server data integration
 
-
-
-### Data Layer – SQL Server
-
-\- Stores instrument reference data, portfolio holdings, historical prices and exchange rates.
-
-\- Stores calculated portfolio returns, risk metrics and benchmark comparison results.
-
-
-
-### Calculation Layer – Python
-
-\- Retrieves financial data from SQL Server.
-
-\- Converts instrument prices into EUR.
-
-\- Calculates portfolio returns and risk indicators.
-
-\- Persists analytical results back into SQL Server.
-
-
-
-### Visualisation Layer – Power BI
-
-\- Connects to SQL Server.
-
-\- Presents portfolio performance and risk indicators.
-
-\- Provides interactive portfolio selection and benchmark comparisons.
-
-
+### Reporting Layer
+Power BI provides interactive dashboards for:
+- Overall portfolio performance
+- Risk analysis
+- Portfolio versus benchmark comparison
 
 ### Data Flow
 
-
-
-SQL Server → Python Analytics Engine → SQL Server → Power BI Dashboard
-
-
+1. Synthetic market data is generated using Python.
+2. Price and FX data are stored in SQL Server.
+3. Python retrieves the relevant data and calculates portfolio analytics.
+4. Results are written back to SQL Server.
+5. Power BI connects to SQL Server to visualise the results.
 
 ## 6. Data & Methodology
 
+### Dataset
 
+The project uses synthetic financial data covering January 2021 to December 2025.
 
-### Data Sources
+The dataset includes:
+- 15 financial instruments
+- 3 investment portfolios
+- 1,304 business-day observations
+- Historical prices and foreign exchange rates
 
+### Portfolio Strategies
 
+Three investment strategies are modelled:
 
-This project uses synthetically generated financial data for demonstration and testing purposes.
+- Conservative Portfolio
+- Balanced Portfolio
+- Growth Portfolio
 
+Each portfolio uses predefined asset weights, with a constant-mix assumption.
 
+### Benchmark
 
-The dataset covers January 2021 to December 2025 and includes:
+The portfolios are compared against the MSCI World benchmark.
 
+### Methodological Assumptions
 
-
-\- Equity instruments
-
-\- Fixed-income instruments
-
-\- Exchange-traded funds (ETFs)
-
-\- Global equity benchmarks
-
-\- EUR/USD and EUR/CHF exchange rates
-
-
-
-The dataset is not intended to represent actual historical market prices or investment performance.
-
-
-
-### Portfolio Construction
-
-
-
-Three model portfolios are included:
-
-
-
-\- Conservative Portfolio
-
-\- Balanced Portfolio
-
-\- Growth Portfolio
-
-
-
-Each portfolio uses predefined asset allocations and is compared against the MSCI World benchmark.
-
-
-
-Portfolio weights are held constant throughout the simulation, implying daily constant-mix rebalancing.
-
-
-
-### Calculation Assumptions
-
-
-
-\- 252 trading days per year for annualisation.
-
-\- A 2% annual risk-free rate for the Sharpe Ratio.
-
-\- Historical one-day Value at Risk and Expected Shortfall.
-
-\- Portfolio returns calculated in EUR.
-
-\- USD and CHF instruments converted using simulated EUR/USD and EUR/CHF exchange rates.
-
-\- Risk metrics calculated from daily portfolio returns.
-
-
+- 252 trading days per year for annualisation.
+- Annual risk-free rate of 2% for Sharpe Ratio calculations.
+- Historical VaR and Expected Shortfall calculations.
+- Synthetic market data generated using a factor-based model.
+- Portfolio weights remain constant throughout the simulation.
 
 ### Limitations
 
+This project uses synthetic data, not actual market observations.
 
+The model does not incorporate transaction costs, taxes, market liquidity constraints or actual exchange holiday calendars.
 
-This is a prototype analytics platform, not a production-grade risk management system.
-
-
-
-Its results depend on synthetic market data and simplified modelling assumptions. The model does not incorporate actual exchange calendars, transaction costs, liquidity constraints, taxes, bond coupon accruals or dynamic portfolio rebalancing decisions.
-
-
+Results are illustrative and should not be interpreted as actual investment performance or forecasts.
 
 ## 7. Installation & Execution
 
-
-
 ### Prerequisites
 
+- Python 3.14 or compatible version
+- Microsoft SQL Server
+- SQL Server Management Studio (SSMS)
+- ODBC Driver 17 for SQL Server
+- Power BI Desktop
 
-
-\- Windows environment
-
-\- Python 3.14 or compatible version
-
-\- Microsoft SQL Server
-
-\- SQL Server Management Studio (SSMS)
-
-\- Microsoft ODBC Driver 17 for SQL Server
-
-\- Power BI Desktop
-
-
-
-### 1. Clone the Repository
-
-
+### Clone the Repository
 
 ```bash
-
-git clone https://github.com/YOUR\_USERNAME/InvestmentRiskPlatform.git
-
-cd InvestmentRiskPlatform
-
-```
-
-
-
-### 2. Install Python Dependencies
-
-
-
-Create and activate a virtual environment:
-
-
-
-```bash
-
-python -m venv .venv
-
-.venv\\Scripts\\activate
-
-```
-
-
-
-Install the required packages:
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-### 3. Configure the Database Connection
-
-
-
-Create a local `.env` file based on `.env.example`.
-
-
-
-Update the SQL Server connection settings:
-
-
-
-```text
-
-DB\_DRIVER=ODBC Driver 17 for SQL Server
-
-DB\_SERVER=YOUR\_SQL\_SERVER
-
-DB\_NAME=InvestmentRiskDB
-
-DB\_TRUSTED\_CONNECTION=yes
-
-```
-
-
-
-The `.env` file is excluded from version control.
-
-
-
-### 4. Create and Populate the Database
-
-
-
-\- Create the `InvestmentRiskDB` database in SQL Server.
-
-\- Execute `sql/01\_create\_database\_schema.sql` to create the database tables.
-
-\- Run `generate\_fx.py` to generate synthetic exchange-rate data.
-
-\- Run `generate\_prices.py` to generate synthetic instrument prices.
-
-
-
-### 5. Run the Portfolio Analytics Engine
-
-
-
-Execute:
-
-
-
-```bash
-
-python src/portfolio\_analysis.py
-
-```
-
-
-
-The script calculates portfolio returns, risk metrics and benchmark comparison indicators, then stores the results in SQL Server.
-
-
-
-### 6. Run Unit Tests
-
-
-
-Execute:
-
-
-
-```bash
-
-python -m unittest discover -s tests -v
-
-```
-
-
-
-### 7. Open the Power BI Dashboard
-
-
-
 git clone https://github.com/Faouzi-kh/investment-risk-performance-analytics.git
 cd investment-risk-performance-analytics
+```
 
+### Create a Virtual Environment
 
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Configure SQL Server Connection
+
+Create a local `.env` file in the project root using `.env.example` as a template.
+
+Update the connection settings:
+
+```text
+DB_DRIVER=ODBC Driver 17 for SQL Server
+DB_SERVER=YOUR_SQL_SERVER
+DB_NAME=InvestmentRiskDB
+DB_TRUSTED_CONNECTION=yes
+```
+
+### Create the Database
+
+Create the `InvestmentRiskDB` database in SQL Server.
+
+Execute the SQL script:
+
+```text
+sql/01_create_database_schema.sql
+```
+
+### Generate Synthetic Data
+
+Run the following scripts:
+
+```bash
+python generate_fx.py
+python generate_prices.py
+```
+
+### Run Portfolio Analytics
+
+```bash
+python -m src.portfolio_analysis
+```
+
+### Run Unit Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Open the Power BI Dashboard
+
+Open `Graph.pbix` using Power BI Desktop.
+
+Configure the SQL Server connection for your local environment if required.
 
 ## 8. Project Structure
 
-
-
 ```text
-
-InvestmentRiskPlatform/
-
+investment-risk-performance-analytics/
 │
-
-├── sql/
-
-│   └── 01\_create\_database\_schema.sql
-
-│
-
 ├── src/
-
-│   ├── portfolio\_analysis.py
-
-│   └── risk\_engine.py
-
+│   ├── portfolio_analysis.py
+│   └── risk_engine.py
 │
-
+├── sql/
+│   └── 01_create_database_schema.sql
+│
 ├── tests/
-
-│   └── test\_risk\_engine.py
-
+│   └── test_risk_engine.py
 │
-
-├── generate\_fx.py
-
-├── generate\_prices.py
-
-├── Graph.pbix
-
+├── screenshots/
+│   ├── 01_overview_mockup.png
+│   ├── 02_risk_analysis_mockup.png
+│   └── 03_benchmark_comparison_mockup.png
+│
+├── generate_fx.py
+├── generate_prices.py
 ├── requirements.txt
-
 ├── .env.example
-
 ├── .gitignore
-
+├── Graph.pbix
 └── README.md
-
 ```
-
-
 
 ## 9. Project Status
 
+The current prototype includes:
 
+- SQL Server database schema and data storage.
+- Synthetic financial price and FX data generation.
+- Python portfolio performance and risk calculations.
+- Benchmark comparison metrics.
+- SQL Server integration.
+- Interactive Power BI reporting.
+- Automated unit tests for the risk engine.
 
-The prototype includes:
-
-
-
-\- Synthetic financial data generation.
-
-\- SQL Server database integration.
-
-\- Python portfolio risk and performance calculations.
-
-\- Automated storage of analytical results.
-
-\- Interactive Power BI dashboards.
-
-\- Unit tests for the risk calculation engine.
-
-
+The project demonstrates an end-to-end financial analytics workflow using Python, SQL Server and Power BI.
 
 ## 10. Dashboard Mockups
 
-The following images illustrate the intended visual presentation of the project's analytical capabilities. They are illustrative mockups, not screenshots of the actual Power BI report.
+The following images are illustrative design mockups showing possible dashboard layouts. They are not screenshots of the actual Power BI report.
 
 ### Overview
+
 ![Overview](screenshots/01_overview_mockup.png)
 
 ### Risk Analysis
+
 ![Risk Analysis](screenshots/02_risk_analysis_mockup.png)
 
 ### Benchmark Comparison
-![Benchmark Comparison](screenshots/03_benchmark_comparison_mockup.png)
 
+![Benchmark Comparison](screenshots/03_benchmark_comparison_mockup.png)

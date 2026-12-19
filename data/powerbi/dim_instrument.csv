@@ -1,0 +1,16 @@
+instrument_id,symbol,instrument_name,asset_class,region,currency,is_benchmark,is_simulated
+1,SIM_MSCI_WORLD,MSCI World (simulated),Equity,Global,USD,true,true
+2,SIM_SP500,S&P 500 (simulated),Equity,United States,USD,false,true
+3,SIM_STOXX600,STOXX Europe 600 (simulated),Equity,Europe,EUR,false,true
+4,SIM_EQ_TECH,Global technology equities (simulated),Equity,Global,USD,false,true
+5,SIM_EQ_HEALTH,Healthcare equities (simulated),Equity,Global,USD,false,true
+6,SIM_EQ_FIN,Financial equities (simulated),Equity,Europe,EUR,false,true
+7,SIM_EQ_SWISS,Swiss equities (simulated),Equity,Switzerland,CHF,false,true
+8,SIM_AGG,Global aggregate bonds (simulated),Fixed income,Global,USD,false,true
+9,SIM_EUR_GOV,Euro government bonds (simulated),Fixed income,Euro area,EUR,false,true
+10,SIM_EUR_CORP,Euro corporate bonds (simulated),Fixed income,Euro area,EUR,false,true
+11,SIM_CHF_BOND,Swiss franc bonds (simulated),Fixed income,Switzerland,CHF,false,true
+12,SIM_EM_BOND,Emerging-market bonds (simulated),Fixed income,Emerging markets,USD,false,true
+13,SIM_CASH_EUR,Euro cash (simulated),Cash,Euro area,EUR,false,true
+14,SIM_GOLD,Gold (simulated),Commodity,Global,USD,false,true
+15,SIM_REIT,Listed real estate (simulated),Real estate,Europe,EUR,false,true

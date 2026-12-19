@@ -1,0 +1,4 @@
+portfolio_name,benchmark_name,tracking_error,annualised_active_return_arithmetic,annualised_return_difference_geometric,information_ratio,beta,correlation,up_capture,down_capture
+Conservative,MSCI World (simulated),0.1483911410,-0.0335616495,-0.0190043582,-0.2261701697,0.1999630470,0.7696140132,0.2020029430,0.1827023432
+Balanced,MSCI World (simulated),0.0997846752,-0.0196748481,-0.0075793816,-0.1971730433,0.4709253543,0.9539118041,0.4723175848,0.4566607036
+Growth,MSCI World (simulated),0.0544456392,-0.0035455563,0.0024008471,-0.0651210338,0.7782576583,0.9680051523,0.7800635552,0.7695226660

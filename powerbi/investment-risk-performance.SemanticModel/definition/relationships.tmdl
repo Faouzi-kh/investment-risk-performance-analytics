@@ -1,0 +1,3 @@
+relationship 6836f793-ce3c-5f56-bd93-c7d914ef584e
+	fromColumn: daily_performance.date
+	toColumn: DimDate.Date

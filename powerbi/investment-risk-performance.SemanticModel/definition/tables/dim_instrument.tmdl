@@ -1,0 +1,81 @@
+table dim_instrument
+	lineageTag: 17b7bf7c-8a8e-559f-ac03-9b93ce86c5ba
+
+	column instrument_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c3fccdba-0442-5779-bacc-4ea789ed4e95
+		summarizeBy: none
+		sourceColumn: instrument_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column symbol
+		dataType: string
+		lineageTag: 561cfc90-4a31-5e4f-ba6b-a4157314ea0f
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_name
+		dataType: string
+		lineageTag: 78a1d25d-a983-5239-a110-4ff442efdee0
+		summarizeBy: none
+		sourceColumn: instrument_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_class
+		dataType: string
+		lineageTag: 8a090c02-7fd2-541c-9662-91cc8c5a050d
+		summarizeBy: none
+		sourceColumn: asset_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 1c878d69-16ae-5181-a9c3-e56d0c46e7da
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 5c036ea9-2b43-596b-999a-4f3192598482
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_benchmark
+		dataType: boolean
+		lineageTag: b3cf123a-fb51-5060-87e9-28f0557f2d32
+		summarizeBy: none
+		sourceColumn: is_benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_simulated
+		dataType: boolean
+		lineageTag: 0795ca96-1374-50a6-98c7-fb012c156383
+		summarizeBy: none
+		sourceColumn: is_simulated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_instrument = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\dim_instrument.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"instrument_id", Int64.Type}, {"symbol", type text}, {"instrument_name", type text}, {"asset_class", type text}, {"region", type text}, {"currency", type text}, {"is_benchmark", type logical}, {"is_simulated", type logical}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,85 +1,54 @@
-
-import sys
+import math
 import unittest
-from pathlib import Path
 
-import numpy as np
-import pandas as pd
-
-sys.path.append(str(Path(__file__).resolve().parents[1] / "src"))
-
-from risk_engine import (
-    calculate_returns,
-    calculate_volatility,
-    calculate_historical_var,
-    calculate_expected_shortfall,
-    calculate_max_drawdown,
-    calculate_sharpe_ratio,
-    calculate_portfolio_metrics,
+from src.risk_engine import (
+    annualised_return,
+    benchmark_metrics,
+    daily_returns,
+    expected_shortfall,
+    historical_var,
+    maximum_drawdown,
+    portfolio_metrics,
+    sharpe_ratio,
 )
 
 
-class TestRiskEngine(unittest.TestCase):
+class RiskEngineTests(unittest.TestCase):
+    def test_daily_returns_include_base_price(self):
+        result = daily_returns([100, 110, 99])
+        self.assertAlmostEqual(result[0], 0.10)
+        self.assertAlmostEqual(result[1], -0.10)
 
-    def test_calculate_returns(self):
-        prices = pd.Series([100, 110, 99])
-        returns = calculate_returns(prices)
+    def test_annualised_return_is_geometric(self):
+        returns = [0.01] * 252
+        self.assertAlmostEqual(annualised_return(returns), 1.01**252 - 1)
 
-        self.assertAlmostEqual(returns.iloc[0], 0.10)
-        self.assertAlmostEqual(returns.iloc[1], -0.10)
+    def test_var_and_expected_shortfall_positive_loss_convention(self):
+        returns = [-0.10, -0.05, 0.01, 0.02, 0.03]
+        self.assertAlmostEqual(historical_var(returns, 0.80), 0.06)
+        self.assertAlmostEqual(expected_shortfall(returns, 0.80), 0.10)
 
-    def test_calculate_volatility(self):
-        returns = pd.Series([0.01, -0.01, 0.02, -0.02])
-        result = calculate_volatility(returns)
+    def test_drawdown_includes_initial_wealth(self):
+        self.assertAlmostEqual(maximum_drawdown([-0.10, 0.05, 0.10]), -0.10)
 
-        self.assertAlmostEqual(
-            result,
-            returns.std() * np.sqrt(252)
+    def test_sharpe_ratio_is_finite(self):
+        self.assertTrue(math.isfinite(sharpe_ratio([0.01, 0.02, 0.015, 0.012])))
+
+    def test_benchmark_metrics_distinguish_active_return_conventions(self):
+        portfolio = [0.02, -0.01, 0.03, 0.00]
+        benchmark = [0.01, -0.02, 0.02, 0.01]
+        metrics = benchmark_metrics(portfolio, benchmark)
+        self.assertIn("annualised_active_return_arithmetic", metrics)
+        self.assertIn("annualised_return_difference_geometric", metrics)
+        self.assertAlmostEqual(metrics["beta"], 8 / 9)
+
+    def test_portfolio_metrics_complete(self):
+        metrics = portfolio_metrics([0.01, -0.005, 0.008, -0.003] * 20)
+        self.assertEqual(metrics["observations"], 80)
+        self.assertGreater(metrics["annualised_volatility"], 0)
+        self.assertGreaterEqual(
+            metrics["expected_shortfall_95_1d"], metrics["var_95_1d"]
         )
-
-    def test_historical_var(self):
-        returns = pd.Series([-0.10, -0.05, 0.01, 0.02, 0.03])
-        result = calculate_historical_var(returns, 0.80)
-
-        self.assertAlmostEqual(result, 0.06)
-
-    def test_expected_shortfall(self):
-        returns = pd.Series([-0.10, -0.05, 0.01, 0.02, 0.03])
-        result = calculate_expected_shortfall(returns, 0.80)
-
-        self.assertAlmostEqual(result, 0.10)
-
-    def test_maximum_drawdown_includes_initial_capital(self):
-        returns = pd.Series([-0.10, 0.05, 0.10])
-        result = calculate_max_drawdown(returns)
-
-        self.assertAlmostEqual(result, -0.10)
-
-    def test_sharpe_ratio(self):
-        returns = pd.Series([0.01, 0.02, 0.015, 0.012, 0.018])
-        result = calculate_sharpe_ratio(returns)
-
-        self.assertTrue(np.isfinite(result))
-
-    def test_portfolio_metrics(self):
-        returns = pd.Series(
-            [0.01, -0.005, 0.008, -0.003, 0.012] * 50
-        )
-
-        metrics = calculate_portfolio_metrics(returns)
-
-        expected_metrics = {
-            "Annualized Return",
-            "Annualized Volatility",
-            "VaR 95%",
-            "VaR 99%",
-            "Expected Shortfall 95%",
-            "Maximum Drawdown",
-            "Sharpe Ratio",
-        }
-
-        self.assertEqual(set(metrics.keys()), expected_metrics)
-        self.assertGreater(metrics["Annualized Volatility"], 0)
 
 
 if __name__ == "__main__":

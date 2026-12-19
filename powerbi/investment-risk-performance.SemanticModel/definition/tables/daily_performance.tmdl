@@ -1,0 +1,97 @@
+table daily_performance
+	lineageTag: 154262df-a568-5830-9dab-d82f39721667
+
+	column date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 1de98812-708d-5466-affc-84a2b1ab3d1c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column entity_name
+		dataType: string
+		lineageTag: 8d01c38c-3225-5f4c-b359-08fce285aa7c
+		summarizeBy: none
+		sourceColumn: entity_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_type
+		dataType: string
+		lineageTag: b48db166-ba3a-510d-a9c8-17d23d6a4648
+		summarizeBy: none
+		sourceColumn: entity_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column daily_return
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a80a3b62-6508-5503-af77-d01f6daac954
+		summarizeBy: none
+		sourceColumn: daily_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column wealth_index
+		dataType: double
+		formatString: 0.0
+		lineageTag: e4084618-6c0a-59c1-be71-f8ac31debbb9
+		summarizeBy: none
+		sourceColumn: wealth_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column cumulative_return
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 9199750f-5a16-576a-abd3-32e382f12be9
+		summarizeBy: none
+		sourceColumn: cumulative_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column drawdown
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d85e5791-3da1-5c04-9671-73b5d3c39ddb
+		summarizeBy: none
+		sourceColumn: drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+	column rolling_volatility_63d
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 5cc61a3e-5277-5476-81f4-b7fc137d86ab
+		summarizeBy: none
+		sourceColumn: rolling_volatility_63d
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_wealth_index
+		dataType: double
+		formatString: 0.0
+		lineageTag: fe459c65-984d-5448-a1b4-58a3ce437927
+		summarizeBy: none
+		sourceColumn: relative_wealth_index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition daily_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\daily_performance.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"date", type date}, {"entity_name", type text}, {"entity_type", type text}, {"daily_return", type number}, {"wealth_index", type number}, {"cumulative_return", type number}, {"drawdown", type number}, {"rolling_volatility_63d", type number}, {"relative_wealth_index", type number}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

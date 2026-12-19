@@ -1,0 +1,104 @@
+table benchmark_metrics
+	lineageTag: 63af4378-f100-5264-bb98-d696a7efa61b
+
+	column portfolio_name
+		dataType: string
+		lineageTag: 368e95aa-a8b6-5889-bf6a-c1797e8a66a8
+		summarizeBy: none
+		sourceColumn: portfolio_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark_name
+		dataType: string
+		lineageTag: d9176da9-2a14-5bf6-9e7d-9678a92efee2
+		summarizeBy: none
+		sourceColumn: benchmark_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column tracking_error
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 7398f149-a2a6-5632-9b58-3d62c980812d
+		summarizeBy: none
+		sourceColumn: tracking_error
+
+		annotation SummarizationSetBy = Automatic
+
+	column annualised_active_return_arithmetic
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 9c62ae2f-5b96-5b4a-99d1-70f637e4b812
+		summarizeBy: none
+		sourceColumn: annualised_active_return_arithmetic
+
+		annotation SummarizationSetBy = Automatic
+
+	column annualised_return_difference_geometric
+		dataType: double
+		formatString: 0.00%
+		lineageTag: eb7559ff-b0f9-5dd2-a970-764fb70a660c
+		summarizeBy: none
+		sourceColumn: annualised_return_difference_geometric
+
+		annotation SummarizationSetBy = Automatic
+
+	column information_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 946ad1d9-a636-5daa-aa3b-729ad9ac5db1
+		summarizeBy: none
+		sourceColumn: information_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column beta
+		dataType: double
+		formatString: 0.00
+		lineageTag: a8ababb7-1f40-5ef7-b5ce-9b3bdf189cd4
+		summarizeBy: none
+		sourceColumn: beta
+
+		annotation SummarizationSetBy = Automatic
+
+	column correlation
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4cf8958b-721e-59cd-b281-0bb06896fcb9
+		summarizeBy: none
+		sourceColumn: correlation
+
+		annotation SummarizationSetBy = Automatic
+
+	column up_capture
+		dataType: double
+		formatString: 0.00
+		lineageTag: b0da8abc-0578-525e-b6b2-d675304306a1
+		summarizeBy: none
+		sourceColumn: up_capture
+
+		annotation SummarizationSetBy = Automatic
+
+	column down_capture
+		dataType: double
+		formatString: 0.00
+		lineageTag: 216af35f-50a3-5039-a51a-6c99fb403c6f
+		summarizeBy: none
+		sourceColumn: down_capture
+
+		annotation SummarizationSetBy = Automatic
+
+	partition benchmark_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\benchmark_metrics.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"portfolio_name", type text}, {"benchmark_name", type text}, {"tracking_error", type number}, {"annualised_active_return_arithmetic", type number}, {"annualised_return_difference_geometric", type number}, {"information_ratio", type number}, {"beta", type number}, {"correlation", type number}, {"up_capture", type number}, {"down_capture", type number}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

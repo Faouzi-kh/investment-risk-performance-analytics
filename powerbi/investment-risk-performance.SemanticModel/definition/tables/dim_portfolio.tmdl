@@ -1,0 +1,76 @@
+table dim_portfolio
+	lineageTag: 99e21131-5ce4-5f58-a02f-8e482c8ee5fb
+
+	column portfolio_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c17c8973-da8d-5814-b5a3-58bdd39f956c
+		summarizeBy: none
+		sourceColumn: portfolio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column portfolio_name
+		dataType: string
+		lineageTag: 63cff039-a60f-5c0f-aaf9-66db32fc831a
+		summarizeBy: none
+		sourceColumn: portfolio_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_profile
+		dataType: string
+		lineageTag: b75ebbb5-8351-5198-ba9c-b5eb725c7eea
+		summarizeBy: none
+		sourceColumn: risk_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column equity_weight
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 7fce0d77-306c-573f-8646-cba6528d86fc
+		summarizeBy: none
+		sourceColumn: equity_weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column fixed_income_weight
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 01478d0d-60f9-571e-94c5-f929e272a389
+		summarizeBy: none
+		sourceColumn: fixed_income_weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_weight
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 71a54089-68ec-5e99-a699-85c411d1774d
+		summarizeBy: none
+		sourceColumn: other_weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_simulated
+		dataType: boolean
+		lineageTag: b90e5c89-5835-5d17-85ac-9ecef1cccc41
+		summarizeBy: none
+		sourceColumn: is_simulated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_portfolio = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\dim_portfolio.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"portfolio_id", Int64.Type}, {"portfolio_name", type text}, {"risk_profile", type text}, {"equity_weight", type number}, {"fixed_income_weight", type number}, {"other_weight", type number}, {"is_simulated", type logical}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,27 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FolderPath", "dim_portfolio", "dim_instrument", "portfolio_weights", "asset_class_allocation", "daily_performance", "portfolio_metrics", "annual_performance", "benchmark_metrics", "_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table dim_portfolio
+ref table dim_instrument
+ref table portfolio_weights
+ref table asset_class_allocation
+ref table daily_performance
+ref table portfolio_metrics
+ref table annual_performance
+ref table benchmark_metrics
+ref table _Measures
+
+ref cultureInfo en-GB

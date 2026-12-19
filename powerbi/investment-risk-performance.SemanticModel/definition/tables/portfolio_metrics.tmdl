@@ -1,0 +1,171 @@
+table portfolio_metrics
+	lineageTag: 4badd4ae-85f1-526b-9d2a-464ca3bc9d84
+
+	column entity_name
+		dataType: string
+		lineageTag: 088043c3-5861-5a57-bc8c-9024fd6438a9
+		summarizeBy: none
+		sourceColumn: entity_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_type
+		dataType: string
+		lineageTag: 11c8be1e-86ce-5da5-ab4f-73655a7a87da
+		summarizeBy: none
+		sourceColumn: entity_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 0c169133-79f7-51bf-b99a-295fd88ba3d1
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 30059240-a276-5239-a2f2-34afd8e436a6
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column observations
+		dataType: int64
+		formatString: 0
+		lineageTag: c8e7d61c-d647-5727-9a13-ac46f4385901
+		summarizeBy: none
+		sourceColumn: observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column cumulative_return
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 07074642-4d1d-510f-8376-7ae31ae90593
+		summarizeBy: none
+		sourceColumn: cumulative_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column annualised_return
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0f977cdb-fdd2-53dc-9302-271c62f877c4
+		summarizeBy: none
+		sourceColumn: annualised_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column annualised_volatility
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 70e90c0d-2278-55ef-bb04-866a7f271f03
+		summarizeBy: none
+		sourceColumn: annualised_volatility
+
+		annotation SummarizationSetBy = Automatic
+
+	column var_95_1d
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 96a3a71a-d678-5410-bcc6-ddc58b36c958
+		summarizeBy: none
+		sourceColumn: var_95_1d
+
+		annotation SummarizationSetBy = Automatic
+
+	column var_99_1d
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 72d39283-75d3-5de0-8b31-96c732d14111
+		summarizeBy: none
+		sourceColumn: var_99_1d
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_shortfall_95_1d
+		dataType: double
+		formatString: 0.00%
+		lineageTag: e4872423-ee0a-55be-862c-07c52dfd6ee9
+		summarizeBy: none
+		sourceColumn: expected_shortfall_95_1d
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_shortfall_99_1d
+		dataType: double
+		formatString: 0.00%
+		lineageTag: ea7dc32a-a13c-5a67-aaa5-a1871c9ecc2e
+		summarizeBy: none
+		sourceColumn: expected_shortfall_99_1d
+
+		annotation SummarizationSetBy = Automatic
+
+	column maximum_drawdown
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 657bd916-505f-507b-a762-e4d6557362ab
+		summarizeBy: none
+		sourceColumn: maximum_drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+	column sharpe_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: a3e16741-0fb1-5a97-bc3e-c9d38e651347
+		summarizeBy: none
+		sourceColumn: sharpe_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column best_day
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 1fd1f7d8-586e-5e16-9d43-6a0ee3dcb880
+		summarizeBy: none
+		sourceColumn: best_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column worst_day
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 11b9ee83-06b0-592c-aa24-68dd837d6ae7
+		summarizeBy: none
+		sourceColumn: worst_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column positive_days_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: f8277308-d85a-5fa2-af66-6a64c3cc46c9
+		summarizeBy: none
+		sourceColumn: positive_days_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition portfolio_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\portfolio_metrics.csv"), [Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"entity_name", type text}, {"entity_type", type text}, {"start_date", type date}, {"end_date", type date}, {"observations", Int64.Type}, {"cumulative_return", type number}, {"annualised_return", type number}, {"annualised_volatility", type number}, {"var_95_1d", type number}, {"var_99_1d", type number}, {"expected_shortfall_95_1d", type number}, {"expected_shortfall_99_1d", type number}, {"maximum_drawdown", type number}, {"sharpe_ratio", type number}, {"best_day", type number}, {"worst_day", type number}, {"positive_days_pct", type number}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

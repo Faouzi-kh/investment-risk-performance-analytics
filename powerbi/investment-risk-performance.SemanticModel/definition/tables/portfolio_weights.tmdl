@@ -1,0 +1,65 @@
+table portfolio_weights
+	lineageTag: b56e69ab-2388-5306-91ae-fa3dd8fef9f8
+
+	column portfolio_name
+		dataType: string
+		lineageTag: 23a0be21-bc5c-5915-acb2-0d0b3677f3f9
+		summarizeBy: none
+		sourceColumn: portfolio_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column symbol
+		dataType: string
+		lineageTag: bfb271b8-c326-59f8-a580-fd8fb6e0d4ce
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_name
+		dataType: string
+		lineageTag: 8cd4525c-eaf0-5c54-9521-31f88d7b2572
+		summarizeBy: none
+		sourceColumn: instrument_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_class
+		dataType: string
+		lineageTag: 721fec0c-afc9-566a-9f65-99f3e0b6cc55
+		summarizeBy: none
+		sourceColumn: asset_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 906756a3-efe2-566e-b39e-7f8b4452a662
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_weight
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b365bae2-f76d-5db5-8277-258685ebc7c2
+		summarizeBy: none
+		sourceColumn: target_weight
+
+		annotation SummarizationSetBy = Automatic
+
+	partition portfolio_weights = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\portfolio_weights.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"portfolio_name", type text}, {"symbol", type text}, {"instrument_name", type text}, {"asset_class", type text}, {"currency", type text}, {"target_weight", type number}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

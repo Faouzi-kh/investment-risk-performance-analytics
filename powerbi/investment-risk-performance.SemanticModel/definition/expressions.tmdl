@@ -1,0 +1,6 @@
+expression FolderPath = "C:\path\to\data\powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ed68e424-f494-5ee0-aa94-0d8eb1e73f74
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text

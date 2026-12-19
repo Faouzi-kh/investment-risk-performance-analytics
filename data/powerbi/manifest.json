@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "base_date": "2020-12-31",
+  "start_date": "2021-01-01",
+  "end_date": "2025-12-31",
+  "return_observations": 1304,
+  "instruments": 15,
+  "portfolios": 3,
+  "benchmark": "MSCI World (simulated)",
+  "base_currency": "EUR",
+  "risk_free_rate_assumption": 0.02,
+  "data_origin": "simulated",
+  "files": {
+    "annual_performance.csv": {
+      "rows_excluding_header": 20,
+      "sha256": "a192baa41268a59b8f7ad878c7f056590c58a50c23bf1266f470b2fd60a54588"
+    },
+    "asset_class_allocation.csv": {
+      "rows_excluding_header": 14,
+      "sha256": "2503d7fc1e779b1530c4a6ad396153712d7e2cb017168712d214576928a8e752"
+    },
+    "benchmark_metrics.csv": {
+      "rows_excluding_header": 3,
+      "sha256": "b499f62635272745cf2a0b9134443835e9a7358b624046fdc97db9f04be33220"
+    },
+    "daily_performance.csv": {
+      "rows_excluding_header": 5216,
+      "sha256": "002133989f736fc3a696c0fd8dff50505f6e0e7f597ecb445217928c65c9700b"
+    },
+    "dim_instrument.csv": {
+      "rows_excluding_header": 15,
+      "sha256": "76799e755797464553b0daf9e0cac320bf80da13e835fe3722369d958dfdd885"
+    },
+    "dim_portfolio.csv": {
+      "rows_excluding_header": 3,
+      "sha256": "ac4209f875d08893f7cd092d169f3d1665764af921ee59d658d9adc48cfc8bfb"
+    },
+    "fx_rates.csv": {
+      "rows_excluding_header": 2610,
+      "sha256": "2e5fbf507019ef97e9d9d0733712ef31b695fb2016f810cceb1ba4d18e167c0d"
+    },
+    "instrument_prices_eur.csv": {
+      "rows_excluding_header": 19575,
+      "sha256": "52b2626d143956476e87dd8deb443d3da5b3cf35062fb4f03c183eda61284333"
+    },
+    "portfolio_metrics.csv": {
+      "rows_excluding_header": 4,
+      "sha256": "9ce198457f4b8767c0982de15041c85b7187259b97c320fccac68b724fed6eed"
+    },
+    "portfolio_weights.csv": {
+      "rows_excluding_header": 40,
+      "sha256": "4aa48559388e3e2c28b7e0c8413e24f1e0575d17460b47d43212e01ca3754d9a"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "investment-risk-performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1ea126b8-5dc8-5c4e-adb2-507615c6a1be"
+  }
+}

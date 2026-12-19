@@ -1,0 +1,15 @@
+portfolio_name,asset_class,target_weight
+Conservative,Cash,0.1000000000
+Conservative,Commodity,0.0100000000
+Conservative,Equity,0.2200000000
+Conservative,Fixed income,0.6600000000
+Conservative,Real estate,0.0100000000
+Balanced,Cash,0.0500000000
+Balanced,Commodity,0.0300000000
+Balanced,Equity,0.4800000000
+Balanced,Fixed income,0.4100000000
+Balanced,Real estate,0.0300000000
+Growth,Commodity,0.0500000000
+Growth,Equity,0.7700000000
+Growth,Fixed income,0.1100000000
+Growth,Real estate,0.0700000000

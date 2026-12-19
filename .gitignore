@@ -1,22 +1,20 @@
-﻿# Python virtual environment
+.env
 .venv/
-
-# Python cache
 __pycache__/
 *.py[cod]
-*.pyo
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# IDE and operating system
+.pytest_cache/
 .vscode/
 .idea/
+*.log
+*.bak
+
+# Power BI local state and opaque exports
+**/.pbi/
+**/cache.abf
+*.pbix
+*.pbit
+
+# Operating-system files
 .DS_Store
 Thumbs.db
-
-# Temporary and backup files
-*.log
-*_backup.py
+Desktop.ini

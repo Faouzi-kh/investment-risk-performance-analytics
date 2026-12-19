@@ -1,0 +1,41 @@
+portfolio_name,symbol,instrument_name,asset_class,currency,target_weight
+Conservative,SIM_AGG,Global aggregate bonds (simulated),Fixed income,USD,0.1800000000
+Conservative,SIM_CASH_EUR,Euro cash (simulated),Cash,EUR,0.1000000000
+Conservative,SIM_CHF_BOND,Swiss franc bonds (simulated),Fixed income,CHF,0.0500000000
+Conservative,SIM_EM_BOND,Emerging-market bonds (simulated),Fixed income,USD,0.0300000000
+Conservative,SIM_EQ_FIN,Financial equities (simulated),Equity,EUR,0.0200000000
+Conservative,SIM_EQ_HEALTH,Healthcare equities (simulated),Equity,USD,0.0400000000
+Conservative,SIM_EQ_SWISS,Swiss equities (simulated),Equity,CHF,0.0200000000
+Conservative,SIM_EQ_TECH,Global technology equities (simulated),Equity,USD,0.0200000000
+Conservative,SIM_EUR_CORP,Euro corporate bonds (simulated),Fixed income,EUR,0.1500000000
+Conservative,SIM_EUR_GOV,Euro government bonds (simulated),Fixed income,EUR,0.2500000000
+Conservative,SIM_GOLD,Gold (simulated),Commodity,USD,0.0100000000
+Conservative,SIM_REIT,Listed real estate (simulated),Real estate,EUR,0.0100000000
+Conservative,SIM_SP500,S&P 500 (simulated),Equity,USD,0.0500000000
+Conservative,SIM_STOXX600,STOXX Europe 600 (simulated),Equity,EUR,0.0700000000
+Balanced,SIM_AGG,Global aggregate bonds (simulated),Fixed income,USD,0.1200000000
+Balanced,SIM_CASH_EUR,Euro cash (simulated),Cash,EUR,0.0500000000
+Balanced,SIM_CHF_BOND,Swiss franc bonds (simulated),Fixed income,CHF,0.0300000000
+Balanced,SIM_EM_BOND,Emerging-market bonds (simulated),Fixed income,USD,0.0400000000
+Balanced,SIM_EQ_FIN,Financial equities (simulated),Equity,EUR,0.0500000000
+Balanced,SIM_EQ_HEALTH,Healthcare equities (simulated),Equity,USD,0.0600000000
+Balanced,SIM_EQ_SWISS,Swiss equities (simulated),Equity,CHF,0.0400000000
+Balanced,SIM_EQ_TECH,Global technology equities (simulated),Equity,USD,0.0600000000
+Balanced,SIM_EUR_CORP,Euro corporate bonds (simulated),Fixed income,EUR,0.1000000000
+Balanced,SIM_EUR_GOV,Euro government bonds (simulated),Fixed income,EUR,0.1200000000
+Balanced,SIM_GOLD,Gold (simulated),Commodity,USD,0.0300000000
+Balanced,SIM_REIT,Listed real estate (simulated),Real estate,EUR,0.0300000000
+Balanced,SIM_SP500,S&P 500 (simulated),Equity,USD,0.1400000000
+Balanced,SIM_STOXX600,STOXX Europe 600 (simulated),Equity,EUR,0.1300000000
+Growth,SIM_AGG,Global aggregate bonds (simulated),Fixed income,USD,0.0300000000
+Growth,SIM_EM_BOND,Emerging-market bonds (simulated),Fixed income,USD,0.0200000000
+Growth,SIM_EQ_FIN,Financial equities (simulated),Equity,EUR,0.0700000000
+Growth,SIM_EQ_HEALTH,Healthcare equities (simulated),Equity,USD,0.0900000000
+Growth,SIM_EQ_SWISS,Swiss equities (simulated),Equity,CHF,0.0600000000
+Growth,SIM_EQ_TECH,Global technology equities (simulated),Equity,USD,0.1300000000
+Growth,SIM_EUR_CORP,Euro corporate bonds (simulated),Fixed income,EUR,0.0400000000
+Growth,SIM_EUR_GOV,Euro government bonds (simulated),Fixed income,EUR,0.0200000000
+Growth,SIM_GOLD,Gold (simulated),Commodity,USD,0.0500000000
+Growth,SIM_REIT,Listed real estate (simulated),Real estate,EUR,0.0700000000
+Growth,SIM_SP500,S&P 500 (simulated),Equity,USD,0.2400000000
+Growth,SIM_STOXX600,STOXX Europe 600 (simulated),Equity,EUR,0.1800000000

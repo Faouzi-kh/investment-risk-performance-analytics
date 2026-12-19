@@ -1,0 +1,41 @@
+table asset_class_allocation
+	lineageTag: 30a3d947-1d09-5623-bc06-c01f06e9d8a4
+
+	column portfolio_name
+		dataType: string
+		lineageTag: 72f7d91e-033c-588c-a8c4-ef781a0009cb
+		summarizeBy: none
+		sourceColumn: portfolio_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_class
+		dataType: string
+		lineageTag: 106c99f7-790b-56a8-9c72-83d874b23015
+		summarizeBy: none
+		sourceColumn: asset_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_weight
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0b2c0cf5-c709-54a7-aa13-005ad930cfd9
+		summarizeBy: none
+		sourceColumn: target_weight
+
+		annotation SummarizationSetBy = Automatic
+
+	partition asset_class_allocation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\asset_class_allocation.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"portfolio_name", type text}, {"asset_class", type text}, {"target_weight", type number}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

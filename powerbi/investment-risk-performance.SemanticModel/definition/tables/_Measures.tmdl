@@ -1,0 +1,232 @@
+table _Measures
+	lineageTag: 035f7cce-1fae-5dad-a7fc-d3e452768045
+
+	measure 'Annualised return' = MAX ( portfolio_metrics[annualised_return] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c7344170-e26d-5ef7-b7ef-d30ce25c8afc
+
+	measure 'Cumulative return' = MAX ( portfolio_metrics[cumulative_return] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8215b5fa-2e0f-565e-b6d1-6314d46a2e45
+
+	measure 'Volatility' = MAX ( portfolio_metrics[annualised_volatility] )
+		formatString: 0.00%
+		lineageTag: 9cc1313a-62d4-593c-a8b8-67085315f1de
+
+	measure 'VaR 95%' = MAX ( portfolio_metrics[var_95_1d] )
+		formatString: 0.00%
+		lineageTag: 7963dbb5-0787-583d-8abd-147fc4330378
+
+	measure 'VaR 99%' = MAX ( portfolio_metrics[var_99_1d] )
+		formatString: 0.00%
+		lineageTag: ed6cbee4-6111-5a99-b939-bf825d2925aa
+
+	measure 'Expected Shortfall 95%' = MAX ( portfolio_metrics[expected_shortfall_95_1d] )
+		formatString: 0.00%
+		lineageTag: 5c2b53ba-c6e5-5955-b3f7-727c87d2373c
+
+	measure 'Maximum drawdown' = MAX ( portfolio_metrics[maximum_drawdown] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fc05877b-c837-5839-a42e-39ec8994e633
+
+	measure 'Sharpe ratio' = MAX ( portfolio_metrics[sharpe_ratio] )
+		formatString: 0.00
+		lineageTag: 91e70be8-94fb-50d2-9e1d-158ed4e324e3
+
+	measure 'Wealth index' = AVERAGE ( daily_performance[wealth_index] )
+		formatString: 0.0
+		lineageTag: 1319a89b-9d30-5ade-9358-7f429e302507
+
+	measure 'Cumulative return (daily)' = AVERAGE ( daily_performance[cumulative_return] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 33b4eb32-79f3-5b33-9eda-57a9cb7f2a8d
+
+	measure 'Drawdown' = AVERAGE ( daily_performance[drawdown] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 825f40f3-cc9a-5444-ae0e-95c64f1bd449
+
+	measure 'Annual return' = MAX ( annual_performance[annual_return] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 46eab9f1-16f5-563f-9ed6-4af4c3ad27d4
+
+	measure 'Annual volatility' = MAX ( annual_performance[annualised_volatility] )
+		formatString: 0.00%
+		lineageTag: 2a7dcbf9-6a53-571a-8246-347a06585517
+
+	measure 'Annual maximum drawdown' = MAX ( annual_performance[maximum_drawdown] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 968769b5-4603-5b23-b235-0fcb887f7b7f
+
+	measure 'Annual Sharpe ratio' = MAX ( annual_performance[sharpe_ratio] )
+		formatString: 0.00
+		lineageTag: d341a2be-107a-5539-84fc-121d1b3420db
+
+	measure 'Tracking error' = MAX ( benchmark_metrics[tracking_error] )
+		formatString: 0.00%
+		lineageTag: 17d1f82e-7992-5ed2-93c6-7c1104618a9d
+
+	measure 'Active return (arithmetic)' = MAX ( benchmark_metrics[annualised_active_return_arithmetic] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8e8251b2-be42-5c95-8d9e-ed665d4d8fb0
+
+	measure 'Geometric return difference' = MAX ( benchmark_metrics[annualised_return_difference_geometric] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b6c8c630-7001-5eea-9a61-2ffe69da78c6
+
+	measure 'Information ratio' = MAX ( benchmark_metrics[information_ratio] )
+		formatString: 0.00
+		lineageTag: bf542cd4-df53-5f7f-a378-3d2286306416
+
+	measure 'Beta' = MAX ( benchmark_metrics[beta] )
+		formatString: 0.00
+		lineageTag: 2d2c7801-30ea-5ec9-8bd4-dd2cde828af1
+
+	measure 'Correlation' = MAX ( benchmark_metrics[correlation] )
+		formatString: 0.00
+		lineageTag: 09aa4a1a-1635-5a58-b0a5-76140000d399
+
+	measure 'Entity order' = SWITCH ( MAX ( portfolio_metrics[entity_name] ), "Conservative", 1, "Balanced", 2, "Growth", 3, "MSCI World (simulated)", 4, 99 )
+		formatString: 0
+		lineageTag: 11d4c411-6f51-5237-862c-e2f52a397f28
+
+	measure 'Portfolio order' = SWITCH ( MAX ( benchmark_metrics[portfolio_name] ), "Conservative", 1, "Balanced", 2, "Growth", 3, 99 )
+		formatString: 0
+		lineageTag: 3adbc723-0cbb-5351-8b9d-a5698ce5c54d
+
+	measure 'Growth annualised return' = CALCULATE ( [Annualised return], portfolio_metrics[entity_name] = "Growth" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0dd81834-c6d5-574c-a160-943949039018
+
+	measure 'Growth cumulative return' = CALCULATE ( [Cumulative return], portfolio_metrics[entity_name] = "Growth" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6f276f17-7371-5e4b-9061-e2d468b1f715
+
+	measure 'Growth volatility' = CALCULATE ( [Volatility], portfolio_metrics[entity_name] = "Growth" )
+		formatString: 0.00%
+		lineageTag: ce72dc3a-8fde-50cd-b88a-4913dc8013fa
+
+	measure 'Growth VaR 95%' = CALCULATE ( [VaR 95%], portfolio_metrics[entity_name] = "Growth" )
+		formatString: 0.00%
+		lineageTag: cf1884c2-683c-58ca-b6bb-97a7387c2780
+
+	measure 'Growth Expected Shortfall 95%' = CALCULATE ( [Expected Shortfall 95%], portfolio_metrics[entity_name] = "Growth" )
+		formatString: 0.00%
+		lineageTag: 3e1771ef-7abc-57af-b64b-9bb252aee48f
+
+	measure 'Growth maximum drawdown' = CALCULATE ( [Maximum drawdown], portfolio_metrics[entity_name] = "Growth" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 598e0401-95f2-5e85-8eb8-a234ce9b9b66
+
+	measure 'Growth Sharpe ratio' = CALCULATE ( [Sharpe ratio], portfolio_metrics[entity_name] = "Growth" )
+		formatString: 0.00
+		lineageTag: 95c1ba49-98de-55c0-8edc-267efe037f8f
+
+	measure 'Balanced annualised return' = CALCULATE ( [Annualised return], portfolio_metrics[entity_name] = "Balanced" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a86743b8-803d-5848-a1e1-6e53ddbc8da8
+
+	measure 'Balanced cumulative return' = CALCULATE ( [Cumulative return], portfolio_metrics[entity_name] = "Balanced" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 62e722f0-d0ea-5878-8c40-ecfcd5620f64
+
+	measure 'Balanced volatility' = CALCULATE ( [Volatility], portfolio_metrics[entity_name] = "Balanced" )
+		formatString: 0.00%
+		lineageTag: 78fcadcc-8ba2-5d58-ad3e-3c486f9ed59f
+
+	measure 'Balanced VaR 95%' = CALCULATE ( [VaR 95%], portfolio_metrics[entity_name] = "Balanced" )
+		formatString: 0.00%
+		lineageTag: 9065795e-ec8d-5cef-ba81-28e8008d750c
+
+	measure 'Balanced Expected Shortfall 95%' = CALCULATE ( [Expected Shortfall 95%], portfolio_metrics[entity_name] = "Balanced" )
+		formatString: 0.00%
+		lineageTag: 019bd7d6-d97a-5050-9434-b1c99e8bd354
+
+	measure 'Balanced maximum drawdown' = CALCULATE ( [Maximum drawdown], portfolio_metrics[entity_name] = "Balanced" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 443b0158-d122-55c4-8208-7e0855246094
+
+	measure 'Balanced Sharpe ratio' = CALCULATE ( [Sharpe ratio], portfolio_metrics[entity_name] = "Balanced" )
+		formatString: 0.00
+		lineageTag: 45d944df-2827-5af0-b874-20a2a5bda82e
+
+	measure 'Conservative annualised return' = CALCULATE ( [Annualised return], portfolio_metrics[entity_name] = "Conservative" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ddb404f4-7c66-524f-a010-9158a4287641
+
+	measure 'Conservative cumulative return' = CALCULATE ( [Cumulative return], portfolio_metrics[entity_name] = "Conservative" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9b911fe2-8b5c-5458-a64b-87fc3f8ada2b
+
+	measure 'Conservative volatility' = CALCULATE ( [Volatility], portfolio_metrics[entity_name] = "Conservative" )
+		formatString: 0.00%
+		lineageTag: 83e63826-3c09-596e-981c-041d33206e76
+
+	measure 'Conservative VaR 95%' = CALCULATE ( [VaR 95%], portfolio_metrics[entity_name] = "Conservative" )
+		formatString: 0.00%
+		lineageTag: d8deff3e-2b9b-5dee-84ac-a9e4ec67b25b
+
+	measure 'Conservative Expected Shortfall 95%' = CALCULATE ( [Expected Shortfall 95%], portfolio_metrics[entity_name] = "Conservative" )
+		formatString: 0.00%
+		lineageTag: 993b19c2-e582-56a6-89ed-6b9c44e4d184
+
+	measure 'Conservative maximum drawdown' = CALCULATE ( [Maximum drawdown], portfolio_metrics[entity_name] = "Conservative" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 29cfe695-f4af-5f10-ab11-d8dc63501f85
+
+	measure 'Conservative Sharpe ratio' = CALCULATE ( [Sharpe ratio], portfolio_metrics[entity_name] = "Conservative" )
+		formatString: 0.00
+		lineageTag: c0692a43-84bd-5d4a-bb1a-c8043082468b
+
+	measure 'Benchmark annualised return' = CALCULATE ( [Annualised return], portfolio_metrics[entity_name] = "MSCI World (simulated)" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4445db48-95bc-503d-bfe3-301395d85361
+
+	measure 'Benchmark cumulative return' = CALCULATE ( [Cumulative return], portfolio_metrics[entity_name] = "MSCI World (simulated)" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7088fce9-d089-5baa-b000-ff00cdee5cc8
+
+	measure 'Benchmark volatility' = CALCULATE ( [Volatility], portfolio_metrics[entity_name] = "MSCI World (simulated)" )
+		formatString: 0.00%
+		lineageTag: 70930e2a-97c6-5d25-8c3f-502e33d3edcf
+
+	measure 'Benchmark VaR 95%' = CALCULATE ( [VaR 95%], portfolio_metrics[entity_name] = "MSCI World (simulated)" )
+		formatString: 0.00%
+		lineageTag: 55a849d2-ca5a-5e7c-825e-4bb0ca9b1a8b
+
+	measure 'Benchmark Expected Shortfall 95%' = CALCULATE ( [Expected Shortfall 95%], portfolio_metrics[entity_name] = "MSCI World (simulated)" )
+		formatString: 0.00%
+		lineageTag: 05e14609-7b38-580c-9387-2f482c6d0e5a
+
+	measure 'Benchmark maximum drawdown' = CALCULATE ( [Maximum drawdown], portfolio_metrics[entity_name] = "MSCI World (simulated)" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4fb05911-36b0-5e53-a1e8-03fe4e679e5b
+
+	measure 'Benchmark Sharpe ratio' = CALCULATE ( [Sharpe ratio], portfolio_metrics[entity_name] = "MSCI World (simulated)" )
+		formatString: 0.00
+		lineageTag: d9b411d0-416e-52a0-abee-e863e2465425
+
+	measure 'Growth tracking error' = CALCULATE ( [Tracking error], benchmark_metrics[portfolio_name] = "Growth" )
+		formatString: 0.00%
+		lineageTag: 2fe7f861-d7f2-56c2-9c0d-46d3395e436c
+
+	measure 'Growth active return' = CALCULATE ( [Active return (arithmetic)], benchmark_metrics[portfolio_name] = "Growth" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a3458a32-c0b0-5bd3-8142-44d0c564c6c7
+
+	measure 'Growth information ratio' = CALCULATE ( [Information ratio], benchmark_metrics[portfolio_name] = "Growth" )
+		formatString: 0.00
+		lineageTag: 0fb1caa2-a789-5df5-996d-c90388a7e578
+
+	measure 'Growth beta' = CALCULATE ( [Beta], benchmark_metrics[portfolio_name] = "Growth" )
+		formatString: 0.00
+		lineageTag: 11cd0f42-7f37-58a3-b94f-e40aa698c92e
+
+	column _Measures
+		dataType: string
+		lineageTag: f70521dc-9708-5a59-a6bc-65bc1dc0e145
+		summarizeBy: none
+		sourceColumn: _Measures
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "_Measures", "_Measures" )

@@ -1,0 +1,4 @@
+portfolio_id,portfolio_name,risk_profile,equity_weight,fixed_income_weight,other_weight,is_simulated
+1,Conservative,Capital preservation tilt,0.2200000000,0.6600000000,0.1200000000,true
+2,Balanced,Balanced growth and income,0.4800000000,0.4100000000,0.1100000000,true
+3,Growth,Long-term capital growth,0.7700000000,0.1100000000,0.1200000000,true

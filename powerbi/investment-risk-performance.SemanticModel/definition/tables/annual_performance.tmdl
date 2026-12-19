@@ -1,0 +1,77 @@
+table annual_performance
+	lineageTag: 06a1ea64-1037-5299-b213-8361287e0d6a
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 64f66a02-df05-5bf4-8b47-f19f06412682
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_name
+		dataType: string
+		lineageTag: 3b090cf9-afb0-51f5-8758-870f8afe2047
+		summarizeBy: none
+		sourceColumn: entity_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_type
+		dataType: string
+		lineageTag: 83ab24f1-cb82-5032-97b2-90e9747cf10b
+		summarizeBy: none
+		sourceColumn: entity_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_return
+		dataType: double
+		formatString: 0.00%
+		lineageTag: ea4c782f-b85e-5bcf-8df7-ce44e03e8640
+		summarizeBy: none
+		sourceColumn: annual_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column annualised_volatility
+		dataType: double
+		formatString: 0.00%
+		lineageTag: cdf91466-4f8d-512b-904f-a20311bbce6c
+		summarizeBy: none
+		sourceColumn: annualised_volatility
+
+		annotation SummarizationSetBy = Automatic
+
+	column maximum_drawdown
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a3666aff-21bc-5496-9adb-9f3308f47528
+		summarizeBy: none
+		sourceColumn: maximum_drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+	column sharpe_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: d7a7be61-a2e9-5ad5-a741-3eae717b0bd7
+		summarizeBy: none
+		sourceColumn: sharpe_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition annual_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "\annual_performance.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed type" = Table.TransformColumnTypes(#"Promoted headers", {{"year", Int64.Type}, {"entity_name", type text}, {"entity_type", type text}, {"annual_return", type number}, {"annualised_volatility", type number}, {"maximum_drawdown", type number}, {"sharpe_ratio", type number}}, "en-GB")
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
